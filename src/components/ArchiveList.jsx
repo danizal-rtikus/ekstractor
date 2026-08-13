@@ -1,11 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { 
-  Search, 
-  FileSpreadsheet, 
-  Download, 
-  Upload, 
-  Trash2, 
-  Eye, 
+import {
+  Search,
+  FileSpreadsheet,
+  Download,
+  Upload,
+  Trash2,
+  Eye,
   Database,
   Calendar,
   UserCheck,
@@ -56,7 +56,7 @@ export default function ArchiveList({
 
   return (
     <div className="animate-fade-in" style={{ maxWidth: '1280px', margin: '0 auto' }}>
-      
+
       {/* Header Actions & Search Bar */}
       <div className="glass-card" style={{ padding: '20px', marginBottom: '24px' }}>
         <div style={{
@@ -124,10 +124,10 @@ export default function ArchiveList({
         <div className="glass-card" style={{ padding: '60px 20px', textAlign: 'center' }}>
           <Database size={48} color="var(--text-muted)" style={{ margin: '0 auto 16px', opacity: 0.5 }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
-            Belum Ada Data Arsip KTP
+            Belum Ada Data Arsip Kartu Identitas
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', maxWidth: '480px', margin: '0 auto' }}>
-            Silakan pindai atau unggah dokumen KTP baru pada tab **Scan KTP Baru** untuk mulai membangun database arsip digital.
+            Silakan pindai atau unggah dokumen Identitas baru pada tab **Scan Identitas Baru** untuk mulai membangun database arsip digital.
           </p>
         </div>
       ) : (
@@ -158,7 +158,7 @@ export default function ArchiveList({
                         <FileText size={32} />
                       </div>
                     )}
-                    
+
                     <div style={{
                       position: 'absolute',
                       bottom: '8px',
