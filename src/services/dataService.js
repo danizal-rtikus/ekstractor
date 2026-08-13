@@ -132,6 +132,19 @@ export const dataService = {
     downloadAnchor.remove();
   },
 
+  // Export a single record or current form data to JSON file
+  exportSingleToJSON(recordData, filename = null) {
+    const { imageBlob, ...exportObject } = recordData || {};
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObject, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    const name = filename || `KTP_Data_${exportObject.nik || 'Extract'}`;
+    downloadAnchor.setAttribute("download", `${name}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+  },
+
   // Import backup JSON into IndexedDB
   async importFromJSON(jsonData) {
     try {

@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Calendar, User, MapPin, Briefcase, FileCheck, Shield } from 'lucide-react';
+import { X, Calendar, User, MapPin, Briefcase, FileCheck, Shield, Download } from 'lucide-react';
+import dataService from '../services/dataService';
 
 export default function DetailModal({ record, onClose }) {
   if (!record) return null;
@@ -217,8 +218,18 @@ export default function DetailModal({ record, onClose }) {
           padding: '16px 24px',
           borderTop: '1px solid var(--border-color)',
           display: 'flex',
-          justifyContent: 'flex-end'
+          justifyContent: 'space-between',
+          alignItems: 'center'
         }}>
+          <button
+            onClick={() => dataService.exportSingleToJSON(record, `KTP_${record.nik || record.id}`)}
+            className="btn btn-secondary"
+            style={{ borderColor: 'rgba(99, 102, 241, 0.4)', color: '#818cf8' }}
+          >
+            <Download size={16} />
+            <span>Ekspor Record ke JSON</span>
+          </button>
+
           <button onClick={onClose} className="btn btn-secondary">
             Tutup Detail
           </button>

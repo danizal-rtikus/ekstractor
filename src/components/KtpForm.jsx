@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Save, RefreshCw, AlertTriangle, Check, Info, FileText } from 'lucide-react';
+import { Save, RefreshCw, AlertTriangle, Check, Info, FileText, Download } from 'lucide-react';
+import dataService from '../services/dataService';
 
 export default function KtpForm({
   extractedData,
@@ -113,6 +114,16 @@ export default function KtpForm({
               >
                 <Save size={20} />
                 <span>{isSaving ? 'Menyimpan Data...' : 'Simpan ke Database Arsip'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => dataService.exportSingleToJSON(formData, `KTP_${formData.nik || 'Export'}`)}
+                className="btn btn-secondary"
+                style={{ width: '100%', borderColor: 'rgba(99, 102, 241, 0.4)', color: '#818cf8' }}
+              >
+                <Download size={16} />
+                <span>Unduh Hasil OCR (.JSON)</span>
               </button>
 
               <button
