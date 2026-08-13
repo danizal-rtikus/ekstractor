@@ -37,10 +37,10 @@ export default function Navbar({ activeTab, setActiveTab, recordCount = 0 }) {
           </div>
           <div>
             <h1 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}>
-              KTP Extractor <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', border: '1px solid rgba(99, 102, 241, 0.3)', verticalAlign: 'middle', marginLeft: '6px' }}>v1.0 MVP</span>
+              Data Extraction <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: '6px', background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', border: '1px solid rgba(99, 102, 241, 0.3)', verticalAlign: 'middle', marginLeft: '6px' }}>v1.0 MVP</span>
             </h1>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-              STIKOM Yos Sudarso — Digitalisasi Arsip KTP Berbasis OCR
+              STIKOM Yos Sudarso — Extraction Berbasis OCR
             </p>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function Navbar({ activeTab, setActiveTab, recordCount = 0 }) {
             style={{ border: 'none' }}
           >
             <Camera size={18} />
-            <span>Scan KTP Baru</span>
+            <span>Scan Identitas Baru</span>
           </button>
 
           <button
@@ -100,7 +100,7 @@ export default function Navbar({ activeTab, setActiveTab, recordCount = 0 }) {
             fontWeight: 600
           }}>
             <Sparkles size={14} />
-            <span>SumoPod AI: gpt-5-mini</span>
+            <span>Akal Imitasi Connector - Live</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>

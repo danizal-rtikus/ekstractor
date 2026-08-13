@@ -51,7 +51,7 @@ export default function CameraScanner({ onCaptureImage }) {
 
       const mediaStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints });
       setStream(mediaStream);
-      
+
       if (videoRef.current) {
         videoRef.current.srcObject = mediaStream;
       }
@@ -159,10 +159,10 @@ export default function CameraScanner({ onCaptureImage }) {
     <div className="glass-card animate-fade-in" style={{ padding: '24px', maxWidth: '800px', margin: '0 auto' }}>
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
         <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-          Pindai Dokumen KTP
+          Pindai Dokumen Identitas
         </h2>
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-          Posisikan kartu KTP di dalam area bingkai panduan, lalu tekan **Ambil Foto**
+          Posisikan kartu Identitas di dalam area bingkai panduan, lalu tekan **Ambil Foto**
         </p>
       </div>
 
@@ -201,7 +201,7 @@ export default function CameraScanner({ onCaptureImage }) {
       </div>
 
       {/* Video Feed Container with Overlay Guide Frame */}
-      <div 
+      <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -275,7 +275,7 @@ export default function CameraScanner({ onCaptureImage }) {
                   letterSpacing: '0.5px',
                   whiteSpace: 'nowrap'
                 }}>
-                  Posisikan KTP di sini
+                  Posisikan Kartu Identitas di sini
                 </div>
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function CameraScanner({ onCaptureImage }) {
         gap: '6px'
       }}>
         <Sparkles size={14} color="#6366f1" />
-        <span>Tips: Anda juga bisa menarik (drag & drop) berkas foto KTP langsung ke area di atas.</span>
+        <span>Tips: Anda juga bisa menarik (drag & drop) berkas foto Identitas langsung ke area di atas.</span>
       </div>
     </div>
   );

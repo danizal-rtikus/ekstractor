@@ -11,7 +11,7 @@ import dataService from './services/dataService';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('scan'); // 'scan' or 'archive'
-  
+
   // OCR & Scanner state
   const [capturedImageBlob, setCapturedImageBlob] = useState(null);
   const [capturedPreviewUrl, setCapturedPreviewUrl] = useState(null);
@@ -71,7 +71,7 @@ export default function App() {
       await loadRecords();
 
       alert('Berhasil! Data KTP telah tersimpan ke dalam database IndexedDB.');
-      
+
       // Reset form & navigate to archive list
       handleResetScan();
       setActiveTab('archive');
@@ -96,7 +96,7 @@ export default function App() {
 
   // Delete single record
   const handleDeleteRecord = async (id) => {
-    if (window.confirm('Apakah Anda yakin ingin menghapus record KTP ini dari arsip?')) {
+    if (window.confirm('Apakah Anda yakin ingin menghapus record Identitas ini dari arsip?')) {
       await dataService.deleteRecord(id);
       await loadRecords();
     }
@@ -130,7 +130,7 @@ export default function App() {
 
       {/* Main Content Area */}
       <main style={{ flexGrow: 1, padding: '32px 24px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
-        
+
         {/* Processing Overlay Modal */}
         {isProcessingOcr && (
           <ProcessingOverlay
@@ -187,7 +187,7 @@ export default function App() {
         fontSize: '0.8rem',
         color: 'var(--text-muted)'
       }}>
-        © 2026 STIKOM Yos Sudarso, Purwokerto — Sistem Digitalisasi Arsip KTP Berbasis Kamera & OCR Client-Side
+        © 2026 STIKOM Yos Sudarso, Purwokerto — Sistem OCR Client-Side
       </footer>
     </div>
   );
