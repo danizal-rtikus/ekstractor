@@ -349,3 +349,82 @@ function cleanText(str) {
     .replace(/[^A-Z0-9\s,\.\-\/]/gi, '')
     .trim();
 }
+
+/**
+ * Maps raw extracted KTP OCR data into Registration Form fields.
+ * Follows exact naming, splitting, default fallback rules from user request.
+ */
+export function mapOcrToRegistrationForm(extractedData = {}) {
+  const rawNama = (extractedData.nama || '').trim();
+  const nameParts = rawNama ? rawNama.split(/\s+/) : [];
+
+  let namaDepan = '';
+  let namaBelakang = '';
+
+  if (nameParts.length === 1) {
+    namaDepan = nameParts[0];
+    namaBelakang = '';
+  } else if (nameParts.length === 2) {
+    namaDepan = nameParts[0];
+    namaBelakang = nameParts[1];
+  } else if (nameParts.length > 2) {
+    namaDepan = nameParts[0];
+    namaBelakang = nameParts.slice(1).join(' ');
+  }
+
+  // Kota: remove KABUPATEN or KOTA prefix if present
+  let rawKab = (extractedData.kabupaten || '').trim();
+  let kota = rawKab.replace(/^(KABUPATEN|KOTA)\s+/i, '').trim();
+
+  // Provinsi: remove PROVINSI prefix if present
+  let rawProv = (extractedData.provinsi || '').trim();
+  let provinsi = rawProv.replace(/^PROVINSI\s+/i, '').trim();
+
+  // Jenis Kelamin formatting: "Laki-laki" / "Perempuan"
+  let jenisKelamin = extractedData.jenisKelamin || '';
+  if (jenisKelamin.toUpperCase() === 'LAKI-LAKI') jenisKelamin = 'Laki-laki';
+  else if (jenisKelamin.toUpperCase() === 'PEREMPUAN') jenisKelamin = 'Perempuan';
+
+  return {
+    // Gambar 1 Fields
+    namaDepan: extractedData.namaDepan ?? namaDepan,
+    namaBelakang: extractedData.namaBelakang ?? namaBelakang,
+    email: extractedData.email || 'danizsheila@gmail.com',
+    noHp: extractedData.noHp || '',
+    tanggalLahir: extractedData.tanggalLahir || '',
+    jenisKelamin: jenisKelamin || 'Laki-laki',
+    golonganDarah: extractedData.golonganDarah || '-',
+    rhesus: extractedData.rhesus || '',
+    jenisIdentitas: extractedData.jenisIdentitas || 'KTP',
+    nomorIdentitas: extractedData.nomorIdentitas || extractedData.nik || '',
+    tahuAcaraDariMana: extractedData.tahuAcaraDariMana || 'Komunitas Gereja',
+    ukuranJersey: extractedData.ukuranJersey || 'L',
+    namaBib: extractedData.namaBib || 'DM GR.',
+
+    // Gambar 2 Fields
+    alamat: extractedData.alamat || '',
+    kota: extractedData.kota ?? kota,
+    provinsi: extractedData.provinsi ? extractedData.provinsi.replace(/^PROVINSI\s+/i, '').trim() : provinsi,
+    kodePos: extractedData.kodePos || '53144',
+    kewarganegaraan: extractedData.kewarganegaraan || 'ID',
+
+    // Gambar 3 Fields
+    namaKontakDarurat: extractedData.namaKontakDarurat || 'Nama Pak Candra',
+    noHpKontakDarurat: extractedData.noHpKontakDarurat || '081575384577',
+    hubunganKontakDarurat: extractedData.hubunganKontakDarurat || 'Teman',
+    kondisiMedis: extractedData.kondisiMedis || '',
+
+    // Original OCR raw fields kept for reference
+    nik: extractedData.nik || '',
+    nama: rawNama,
+    tempatLahir: extractedData.tempatLahir || '',
+    rtRw: extractedData.rtRw || '',
+    kelurahan: extractedData.kelurahan || '',
+    kecamatan: extractedData.kecamatan || '',
+    agama: extractedData.agama || '',
+    statusPerkawinan: extractedData.statusPerkawinan || '',
+    pekerjaan: extractedData.pekerjaan || '',
+    berlakuHingga: extractedData.berlakuHingga || 'SEUMUR HIDUP'
+  };
+}
+

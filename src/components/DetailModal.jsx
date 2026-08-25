@@ -1,11 +1,13 @@
 import React from 'react';
-import { X, Calendar, User, MapPin, Briefcase, FileCheck, Shield, Download } from 'lucide-react';
+import { X, FileCheck, Download } from 'lucide-react';
 import dataService from '../services/dataService';
 
 export default function DetailModal({ record, onClose }) {
   if (!record) return null;
 
   const imageUrl = record.imageBlob ? URL.createObjectURL(record.imageBlob) : null;
+  const displayName = record.nama || `${record.namaDepan || ''} ${record.namaBelakang || ''}`.trim() || 'Tanpa Nama';
+  const displayNik = record.nomorIdentitas || record.nik || '-';
 
   return (
     <div style={{
@@ -23,7 +25,7 @@ export default function DetailModal({ record, onClose }) {
       padding: '24px'
     }}>
       <div className="glass-card animate-fade-in" style={{
-        maxWidth: '960px',
+        maxWidth: '980px',
         width: '100%',
         maxHeight: '90vh',
         display: 'flex',
@@ -43,7 +45,7 @@ export default function DetailModal({ record, onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <FileCheck size={22} color="var(--accent-primary)" />
             <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              Detail Arsip KTP — {record.nama || 'Tanpa Nama'}
+              Detail Pendaftaran — {displayName}
             </h3>
           </div>
 
@@ -76,7 +78,7 @@ export default function DetailModal({ record, onClose }) {
               {imageUrl ? (
                 <img
                   src={imageUrl}
-                  alt={`KTP ${record.nama}`}
+                  alt={`KTP ${displayName}`}
                   style={{ width: '100%', height: 'auto', display: 'block', maxHeight: '360px', objectFit: 'contain' }}
                 />
               ) : (
@@ -96,7 +98,8 @@ export default function DetailModal({ record, onClose }) {
             }}>
               <p><strong>ID Record:</strong> {record.id}</p>
               <p><strong>Waktu Input:</strong> {record.createdAt ? new Date(record.createdAt).toLocaleString('id-ID') : '-'}</p>
-              <p><strong>Penyimpanan:</strong> IndexedDB (Blob Data)</p>
+              <p><strong>Ukuran Jersey:</strong> {record.ukuranJersey || 'L'}</p>
+              <p><strong>Nama BIB:</strong> {record.namaBib || 'DM GR.'}</p>
             </div>
           </div>
 
@@ -105,23 +108,37 @@ export default function DetailModal({ record, onClose }) {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               
               <div style={{ gridColumn: 'span 2', background: 'rgba(99,102,241,0.08)', padding: '12px', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(99,102,241,0.2)' }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600 }}>NIK (16 Digit)</span>
-                <p style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '1px' }}>
-                  {record.nik || '-'}
-                </p>
-              </div>
-
-              <div style={{ gridColumn: 'span 2' }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Nama Lengkap</span>
-                <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {record.nama || '-'}
+                <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600 }}>Nomor Identitas ({record.jenisIdentitas || 'KTP'})</span>
+                <p style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '1px' }}>
+                  {displayNik}
                 </p>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Tempat Lahir</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Nama Depan</span>
+                <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  {record.namaDepan || '-'}
+                </p>
+              </div>
+
+              <div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Nama Belakang</span>
+                <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  {record.namaBelakang || '-'}
+                </p>
+              </div>
+
+              <div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Email</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.tempatLahir || '-'}
+                  {record.email || 'danizsheila@gmail.com'}
+                </p>
+              </div>
+
+              <div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>No. HP</span>
+                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  {record.noHp || '-'}
                 </p>
               </div>
 
@@ -140,9 +157,16 @@ export default function DetailModal({ record, onClose }) {
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Golongan Darah</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Gol. Darah / Rhesus</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.golonganDarah || '-'}
+                  {record.golonganDarah || '-'} {record.rhesus ? `(${record.rhesus})` : ''}
+                </p>
+              </div>
+
+              <div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Tahu Acara Dari</span>
+                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  {record.tahuAcaraDariMana || 'Komunitas Gereja'}
                 </p>
               </div>
 
@@ -154,60 +178,55 @@ export default function DetailModal({ record, onClose }) {
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>RT / RW</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kota</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.rtRw || '-'}
+                  {record.kota || record.kabupaten || '-'}
                 </p>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kelurahan / Desa</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Provinsi</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.kelurahan || '-'}
+                  {record.provinsi || '-'}
                 </p>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kecamatan</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kode Pos</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.kecamatan || '-'}
-                </p>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Agama</span>
-                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.agama || '-'}
-                </p>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Status Perkawinan</span>
-                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.statusPerkawinan || '-'}
-                </p>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Pekerjaan</span>
-                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.pekerjaan || '-'}
+                  {record.kodePos || '53144'}
                 </p>
               </div>
 
               <div>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kewarganegaraan</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.kewarganegaraan || 'WNI'}
+                  {record.kewarganegaraan || 'ID'}
                 </p>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Berlaku Hingga</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kontak Darurat</span>
                 <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {record.berlakuHingga || 'SEUMUR HIDUP'}
+                  {record.namaKontakDarurat || 'Nama Pak Candra'} ({record.noHpKontakDarurat || '081575384577'})
                 </p>
               </div>
+
+              <div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Hubungan</span>
+                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  {record.hubunganKontakDarurat || 'Teman'}
+                </p>
+              </div>
+
+              {record.kondisiMedis && (
+                <div style={{ gridColumn: 'span 2' }}>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Kondisi Medis</span>
+                  <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-warning)' }}>
+                    {record.kondisiMedis}
+                  </p>
+                </div>
+              )}
 
             </div>
           </div>
@@ -222,7 +241,7 @@ export default function DetailModal({ record, onClose }) {
           alignItems: 'center'
         }}>
           <button
-            onClick={() => dataService.exportSingleToJSON(record, `KTP_${record.nik || record.id}`)}
+            onClick={() => dataService.exportSingleToJSON(record, `Pendaftaran_${displayNik}`)}
             className="btn btn-secondary"
             style={{ borderColor: 'rgba(99, 102, 241, 0.4)', color: '#818cf8' }}
           >

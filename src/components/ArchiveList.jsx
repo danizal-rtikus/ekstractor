@@ -172,17 +172,17 @@ export default function ArchiveList({
                       color: 'var(--accent-primary)',
                       border: '1px solid rgba(255,255,255,0.1)'
                     }}>
-                      NIK: {r.nik || 'N/A'}
+                      NIK: {r.nomorIdentitas || r.nik || 'N/A'}
                     </div>
                   </div>
 
                   {/* Header Title & Name */}
                   <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                    {r.nama || 'Tanpa Nama'}
+                    {r.nama || `${r.namaDepan || ''} ${r.namaBelakang || ''}`.trim() || 'Tanpa Nama'}
                   </h4>
 
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                    {r.tempatLahir ? `${r.tempatLahir}, ` : ''}{r.tanggalLahir || '-'}
+                    {r.tanggalLahir ? `Lahir: ${r.tanggalLahir}` : ''} {r.ukuranJersey ? `• Jersey: ${r.ukuranJersey}` : ''} {r.namaBib ? `• BIB: ${r.namaBib}` : ''}
                   </p>
 
                   {/* Address Summary */}
@@ -196,10 +196,10 @@ export default function ArchiveList({
                     border: '1px solid var(--border-color)'
                   }}>
                     <p style={{ truncate: true }}>
-                      <strong>Alamat:</strong> {r.alamat || '-'} {r.rtRw ? `RT/RW ${r.rtRw}` : ''}
+                      <strong>Alamat:</strong> {r.alamat || '-'}
                     </p>
                     <p style={{ truncate: true, marginTop: '2px' }}>
-                      {r.kelurahan ? `Kel. ${r.kelurahan}, ` : ''}{r.kecamatan ? `Kec. ${r.kecamatan}` : ''}
+                      {r.kota || r.kabupaten ? `${r.kota || r.kabupaten}, ` : ''}{r.provinsi || ''}
                     </p>
                   </div>
                 </div>

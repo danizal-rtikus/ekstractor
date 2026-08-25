@@ -56,8 +56,12 @@ export const dataService = {
     return await db.ktp_records
       .filter(record => 
         (record.nik && record.nik.toLowerCase().includes(q)) ||
+        (record.nomorIdentitas && record.nomorIdentitas.toLowerCase().includes(q)) ||
         (record.nama && record.nama.toLowerCase().includes(q)) ||
+        (record.namaDepan && record.namaDepan.toLowerCase().includes(q)) ||
+        (record.namaBelakang && record.namaBelakang.toLowerCase().includes(q)) ||
         (record.provinsi && record.provinsi.toLowerCase().includes(q)) ||
+        (record.kota && record.kota.toLowerCase().includes(q)) ||
         (record.kabupaten && record.kabupaten.toLowerCase().includes(q))
       )
       .reverse()
@@ -70,23 +74,29 @@ export const dataService = {
     
     // Map records for clean Excel structure (exclude raw blob)
     const exportData = records.map(r => ({
-      'NIK': r.nik || '',
-      'Nama Lengkap': r.nama || '',
-      'Tempat Lahir': r.tempatLahir || '',
+      'Nomor Identitas (NIK)': r.nomorIdentitas || r.nik || '',
+      'Nama Depan': r.namaDepan || '',
+      'Nama Belakang': r.namaBelakang || '',
+      'Nama Lengkap': r.nama || `${r.namaDepan || ''} ${r.namaBelakang || ''}`.trim(),
+      'Email': r.email || '',
+      'No. HP': r.noHp || '',
       'Tanggal Lahir': r.tanggalLahir || '',
       'Jenis Kelamin': r.jenisKelamin || '',
       'Golongan Darah': r.golonganDarah || '',
+      'Rhesus': r.rhesus || '',
+      'Jenis Identitas': r.jenisIdentitas || 'KTP',
+      'Tahu Acara Dari Mana': r.tahuAcaraDariMana || '',
+      'Ukuran Jersey': r.ukuranJersey || '',
+      'Nama BIB': r.namaBib || '',
       'Alamat': r.alamat || '',
-      'RT/RW': r.rtRw || '',
-      'Kelurahan/Desa': r.kelurahan || '',
-      'Kecamatan': r.kecamatan || '',
-      'Agama': r.agama || '',
-      'Status Perkawinan': r.statusPerkawinan || '',
-      'Pekerjaan': r.pekerjaan || '',
-      'Kewarganegaraan': r.kewarganegaraan || '',
-      'Berlaku Hingga': r.berlakuHingga || '',
+      'Kota': r.kota || r.kabupaten || '',
       'Provinsi': r.provinsi || '',
-      'Kabupaten/Kota': r.kabupaten || '',
+      'Kode Pos': r.kodePos || '',
+      'Kewarganegaraan (ISO 2)': r.kewarganegaraan || 'ID',
+      'Nama Kontak Darurat': r.namaKontakDarurat || '',
+      'No. HP Kontak Darurat': r.noHpKontakDarurat || '',
+      'Hubungan Kontak Darurat': r.hubunganKontakDarurat || '',
+      'Kondisi Medis': r.kondisiMedis || '',
       'Waktu Input': r.createdAt ? new Date(r.createdAt).toLocaleString('id-ID') : ''
     }));
 
@@ -99,10 +109,10 @@ export const dataService = {
     worksheet['!cols'] = colWidths;
 
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Arsip KTP');
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Pendaftaran Lari');
     
     const timestamp = new Date().toISOString().slice(0, 10);
-    XLSX.writeFile(workbook, `Arsip_KTP_STIKOM_${timestamp}.xlsx`);
+    XLSX.writeFile(workbook, `Pendaftaran_Lari_${timestamp}.xlsx`);
   },
 
   // Export full database backup (including Base64 images) to JSON
